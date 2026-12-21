@@ -37,8 +37,9 @@ PADJ = 0.05
 CELL_ORDER = ["CD14 Mono", "NK", "CD8 T", "CD4 T", "B", "Platelet", "CD16 Mono", "DC"]
 
 # Monocyte gene modules examined in the write-up. Each is a published axis of the
-# severe-COVID monocyte phenotype; listing them up front avoids cherry-picking
-# genes after seeing the result.
+# severe-COVID monocyte phenotype, but the gene lists were assembled after a first
+# look at the DESeq2 tables (the alarmin list partly from the top of the DE list),
+# so the comparison is descriptive, not a pre-specified test.
 MODULES = {
     "MHC class II\n(antigen presentation)":
         ["HLA-DRA", "HLA-DPA1", "HLA-DPB1", "HLA-DQA1", "HLA-DMA", "HLA-DMB", "CD74"],
@@ -475,8 +476,9 @@ def fig_modules(plt) -> None:
                loc="lower left", bbox_to_anchor=(0.005, 0.0), ncol=2, handletextpad=0.3,
                columnspacing=1.6)
     header(fig, "Three monocyte programmes, measured separately",
-           "Every gene in each module is shown, chosen before looking at the result. "
-           "Bars right of zero\nare higher in severe disease.")
+           "Every gene in each module is shown. Lists were set after a first look at "
+           "the data, so this is descriptive.\nBars right of zero are higher in "
+           "severe disease.")
     fig.tight_layout(rect=(0, 0.045, 1, 0.885))
     save(fig, "fig5_monocyte_modules.png")
 

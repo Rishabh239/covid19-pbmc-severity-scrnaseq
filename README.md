@@ -25,6 +25,11 @@ Inside those monocytes, two gene programmes move in opposite directions:
 | Alarmins (*S100A8/9/12*, *IL1R2*, *RETN*, …) | up, up to 37-fold | yes, all 9 genes |
 | Type I interferon (*ISG15*, *MX1*, …) | up | no, all 7 genes FDR > 0.29 |
 
+The gene lists were assembled after a first pass through the DESeq2 tables, so
+these counts describe the result and are not a confirmatory test. The alarmin
+list in particular was drawn from the top of the differential-expression list, so
+9 of 9 is expected by construction.
+
 An antigen-presentation-low, alarmin-high monocyte is the state described in
 severe COVID-19 and in bacterial sepsis, where it indicates a dysfunctional
 innate response rather than a stronger one.
@@ -83,8 +88,9 @@ cells for a pseudobulk profile.
 
 ### Three programmes
 
-The three gene modules below were chosen before looking at the results, and
-every gene in each is shown.
+The three gene modules below were assembled after a first pass through the
+results, so they describe the finding and do not test a prior hypothesis. Every
+gene in each is shown.
 
 ![Three monocyte gene modules](figures/fig5_monocyte_modules.png)
 
@@ -117,8 +123,10 @@ immature myeloid cells released from the marrow under emergency myelopoiesis.
 
 The monocyte result is internally consistent and comes from a design that treats
 the donor, not the cell, as the replicate. It matches a phenotype reported
-independently in severe COVID-19 and in sepsis, which is reassuring because
-nothing in the workflow was tuned to find it.
+independently in severe COVID-19 and in sepsis. The pipeline parameters were not
+tuned toward it, although the gene lists in the module figure were assembled
+after a first look at the results. A confirmatory test needs an independent
+cohort.
 
 The interferon result is the more interesting one. Four explanations are
 compatible with the data and I cannot separate them here:
