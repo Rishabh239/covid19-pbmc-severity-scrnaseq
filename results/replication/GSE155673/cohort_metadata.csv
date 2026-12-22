@@ -1,0 +1,13 @@
+sample_key,gsm,donor_id,age,sex,condition,native_severity,days_since_onset
+cov01,GSM4712885,nCOV3EUHM,75,F,severe,Severe,15.0
+cov02,GSM4712887,nCOV7EUHM,53,F,moderate,Moderate,9.0
+cov03,GSM4712889,nCOV1EUHM,75,F,moderate,Moderate,2.0
+cov04,GSM4712891,nCOV6EUHM,59,M,severe,Severe,16.0
+cov07,GSM4712893,280,84,F,healthy,NA,
+cov08,GSM4712895,259,68,F,healthy,NA,
+cov09,GSM4712897,279,38,M,healthy,NA,
+cov10,GSM4712899,nCOV021EUHM,60,F,severe,Severe,15.0
+cov11,GSM4712901,nCOV024EUHM,48,M,severe,Severe,8.0
+cov12,GSM4712903,nCOV0029EUHM,47,F,moderate,Moderate,9.0
+cov17,GSM4712905,265,90,M,healthy,NA,
+cov18,GSM4712907,258,70,F,healthy,NA,

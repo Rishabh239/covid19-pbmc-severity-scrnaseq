@@ -1,0 +1,13 @@
+sample_id,donor_id,condition,n_cd14_mono
+cov01,nCOV3EUHM,severe,298
+cov02,nCOV7EUHM,moderate,81
+cov03,nCOV1EUHM,moderate,341
+cov04,nCOV6EUHM,severe,142
+cov07,280,healthy,711
+cov08,259,healthy,471
+cov09,279,healthy,508
+cov10,nCOV021EUHM,severe,884
+cov11,nCOV024EUHM,severe,1438
+cov12,nCOV0029EUHM,moderate,448
+cov17,265,healthy,2122
+cov18,258,healthy,1108

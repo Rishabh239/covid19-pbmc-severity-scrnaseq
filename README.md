@@ -174,6 +174,27 @@ the interferon axis. That is not the same as the interferon finding being wrong.
 5. Score interferon activity per cell as a module score, which is better powered
    than seven separate gene tests.
 
+## Confirmatory replication (`GSE155673`)
+
+Before downloading any replication expression matrix, the analysis protocol and verified cohort metadata were finalized and timestamped on Zenodo: **[doi.org/10.5281/zenodo.25512782](https://doi.org/10.5281/zenodo.25512782)** (`2026-12-22`).
+
+`GSE155673` (Arunachalam et al., *Science* 2020; 4 severe, 3 moderate, 5 healthy PBMC donors) was processed **independently** with Harmony integration, canonical marker verification ([dotplot](figures/fig_rep_gse155673_markers.png)), donor-level CD14 monocyte pseudobulk normalization, one-sided Welch tests strictly in the preregistered directions, and Holm correction across H1–H3.
+
+![GSE155673 confirmatory replication donor module scores](figures/fig_rep_gse155673_summary.png)
+
+| Hypothesis (1-sided) | Genes | `Hedges' g` (4 vs 3) | `p_one_sided` | `p_Holm` | Replicated (`Holm < 0.05`)? | Strict `>= 100` (4 vs 2) `p_1s` / `p_Holm` |
+| --- | ---: | ---: | ---: | ---: | :---: | --- |
+| **H1: MHC class II** (`Severe < Mod`) | 6/6 | −0.74 *(expected dir.)* | 0.130 | 0.376 | No | 0.095 / 0.215 |
+| **H2: Alarmins** (`Severe > Mod`) | 3/3 | +0.76 *(expected dir.)* | 0.125 | 0.376 | No | 0.072 / 0.215 |
+| **H3: Hallmark IFN-α** (`Severe > Mod`) | 96/97 | −1.15 *(opposite dir.)* | 0.942 | 0.942 | No | 0.893 / 0.893 |
+
+Key observations from `results/replication/GSE155673/`:
+
+- **Transparent deviation:** Moderate donor `cov02` (`nCOV7EUHM`) had **81** CD14 monocytes after QC (vs. preregistered `>= 100`), so the primary table relaxes the cutoff to `>= 50` to retain `n = 4 vs. 3`; the strict `>= 100` sensitivity check (`4 vs. 2`) is reported alongside it above.
+- **Directional consistency without overclaiming:** All 6 H1 genes trend lower in severe disease and all 3 H2 genes trend higher (`S100A8` +1.17, `S100A9` +0.89, `S100A12` +1.58), and H2 vs. healthy reaches `p_1s = 0.049`, but neither clears `Holm < 0.05` at `n = 4 vs. 3`.
+- **Pseudoreplication contrast:** The same H1 and H2 modules tested **per cell** (Wilcoxon, 2,762 vs. 870 cells) return `p = 0.0`, illustrating how ignoring donor-level independence inflates significance.
+- **Timing confounder in H3:** Moderate donors (sampled days 2–9) showed higher IFN-α than severe donors (days 8–16). Adjusting for `days_since_onset` attenuates the H3 coefficient from `−0.832` to `−0.263` (`p_1s = 0.933 → 0.650`). Full covariate models (`age + sex + days_since_onset`) hit high collinearity (`cond = 543.4, df_resid = 2`) and are reported only as sensitivity checks.
+
 ## Reproduce
 
 ```bash
@@ -185,6 +206,10 @@ python run_cohort.py --data data/GSE149689 --outdir results
 
 # 3. Rebuild the tables and figures used above
 python make_report.py
+
+# 4. Run the preregistered GSE155673 confirmatory replication
+#    (install pinned versions from requirements-replication-lock.txt)
+python run_replication_gse155673.py
 ```
 
 `make_report.py --figures` redraws the figures from the committed tables without

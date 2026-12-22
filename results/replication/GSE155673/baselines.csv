@@ -1,0 +1,7 @@
+baseline,hypothesis,n_test,n_ref,stat,p_one_sided
+per_cell_wilcoxon_sev_vs_mod,H1_MHC_II,2762,870,613279.0,0.0
+donor_welch_sev_vs_healthy,H1_MHC_II,4,5,-1.9320750694430378,0.06935355116821201
+per_cell_wilcoxon_sev_vs_mod,H2_ALARMINS,2762,870,1925001.0,0.0
+donor_welch_sev_vs_healthy,H2_ALARMINS,4,5,2.282655496263161,0.048618601220202035
+per_cell_wilcoxon_sev_vs_mod,H3_IFN_ALPHA,2762,870,1118256.0,0.9989829659461975
+donor_welch_sev_vs_healthy,H3_IFN_ALPHA,4,5,0.33209493782274063,0.3796312186939128
