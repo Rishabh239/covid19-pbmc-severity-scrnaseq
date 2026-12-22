@@ -1,0 +1,20 @@
+﻿cff-version: 1.2.0
+message: "If you use this repository or replication results, please cite the software and its preregistration DOI."
+title: "Severe COVID-19 PBMC CD14 Monocyte Signatures: Exploratory Discovery and Preregistered Multi-Cohort Replication"
+type: software
+authors:
+  - family-names: Tripathi
+    given-names: Rishabh
+    affiliation: Independent Researcher
+repository-code: "https://github.com/Rishabh239/covid19-pbmc-severity-scrnaseq"
+license: MIT
+date-released: "2026-12-22"
+references:
+  - type: report
+    title: "Preregistration: Independent Donor-Level Replication of Severe COVID-19 CD14 Monocyte Signatures"
+    authors:
+      - family-names: Tripathi
+        given-names: Rishabh
+    doi: "10.5281/zenodo.25512782"
+    url: "https://doi.org/10.5281/zenodo.25512782"
+    year: 2026
