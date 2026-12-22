@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Tripathi
     given-names: Rishabh
+    orcid: "https://orcid.org/0009-0007-4833-0462"
     affiliation: Independent Researcher
 repository-code: "https://github.com/Rishabh239/covid19-pbmc-severity-scrnaseq"
 license: MIT
@@ -15,6 +16,7 @@ references:
     authors:
       - family-names: Tripathi
         given-names: Rishabh
+        orcid: "https://orcid.org/0009-0007-4833-0462"
     doi: "10.5281/zenodo.25512782"
     url: "https://doi.org/10.5281/zenodo.25512782"
     year: 2026
