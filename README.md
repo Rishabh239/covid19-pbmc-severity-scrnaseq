@@ -174,26 +174,41 @@ the interferon axis. That is not the same as the interferon finding being wrong.
 5. Score interferon activity per cell as a module score, which is better powered
    than seven separate gene tests.
 
-## Confirmatory replication (`GSE155673`)
+## Confirmatory multi-cohort replication (`GSE155673`, `GSE161918`, `GSE150728`)
 
 Before downloading any replication expression matrix, the analysis protocol and verified cohort metadata were finalized and timestamped on Zenodo: **[doi.org/10.5281/zenodo.25512782](https://doi.org/10.5281/zenodo.25512782)** (`2026-12-22`).
 
-`GSE155673` (Arunachalam et al., *Science* 2020; 4 severe, 3 moderate, 5 healthy PBMC donors) was processed **independently** with Harmony integration, canonical marker verification ([dotplot](figures/fig_rep_gse155673_markers.png)), donor-level CD14 monocyte pseudobulk normalization, one-sided Welch tests strictly in the preregistered directions, and Holm correction across H1–H3.
+Three independent cohorts were evaluated separately (zero cross-cohort integration) using donor-level CD14/classical monocyte pseudobulks, canonical marker verification ([GSE155673](figures/fig_rep_gse155673_markers.png) · [GSE161918](figures/fig_rep_gse161918_markers.png) · [GSE150728](figures/fig_rep_gse150728_markers.png)), fixed one-sided Welch tests, Holm correction across H1–H3, and a DerSimonian-Laird random-effects meta-analysis (`I²`) pooling strictly the two primary replication cohorts (`GSE155673` + `GSE161918`).
 
-![GSE155673 confirmatory replication donor module scores](figures/fig_rep_gse155673_summary.png)
+![Multi-cohort replication forest plot](figures/fig_rep_meta_forest.png)
 
-| Hypothesis (1-sided) | Genes | `Hedges' g` (4 vs 3) | `p_one_sided` | `p_Holm` | Replicated (`Holm < 0.05`)? | Strict `>= 100` (4 vs 2) `p_1s` / `p_Holm` |
-| --- | ---: | ---: | ---: | ---: | :---: | --- |
-| **H1: MHC class II** (`Severe < Mod`) | 6/6 | −0.74 *(expected dir.)* | 0.130 | 0.376 | No | 0.095 / 0.215 |
-| **H2: Alarmins** (`Severe > Mod`) | 3/3 | +0.76 *(expected dir.)* | 0.125 | 0.376 | No | 0.072 / 0.215 |
-| **H3: Hallmark IFN-α** (`Severe > Mod`) | 96/97 | −1.15 *(opposite dir.)* | 0.942 | 0.942 | No | 0.893 / 0.893 |
+### 1. Primary Preregistered Categorical Meta-Analysis (`Severe/Critical` vs. `Moderate`)
 
-Key observations from `results/replication/GSE155673/`:
+| Hypothesis (1-sided) | `GSE155673` (4 vs 3) `g` (`p_1s`) | `GSE161918` (30 vs 3) `g` (`p_1s`) | Pooled RE `g` [95% CI] | `I²` | `p_meta` | `p_Holm` | Replicated? |
+| --- | --- | --- | --- | ---: | ---: | ---: | :---: |
+| **H1: MHC class II** (`Severe < Mod`) | −0.74 (0.130) | −0.24 (0.307) | **−0.43** [−1.37, 0.51] | 0% | 0.187 | **0.560** | **No** |
+| **H2: Alarmins** (`Severe > Mod`) | +0.76 (0.125) | −0.27 (0.628) | **+0.12** [−0.85, 1.10] | 6% | 0.402 | **0.805** | **No** |
+| **H3: Hallmark IFN-α** (`Severe > Mod`) | −1.15 (0.942) | −0.16 (0.605) | **−0.51** [−1.46, 0.45] | 0% | 0.850 | **0.850** | **No** |
 
-- **Transparent deviation:** Moderate donor `cov02` (`nCOV7EUHM`) had **81** CD14 monocytes after QC (vs. preregistered `>= 100`), so the primary table relaxes the cutoff to `>= 50` to retain `n = 4 vs. 3`; the strict `>= 100` sensitivity check (`4 vs. 2`) is reported alongside it above.
-- **Directional consistency without overclaiming:** All 6 H1 genes trend lower in severe disease and all 3 H2 genes trend higher (`S100A8` +1.17, `S100A9` +0.89, `S100A12` +1.58), and H2 vs. healthy reaches `p_1s = 0.049`, but neither clears `Holm < 0.05` at `n = 4 vs. 3`.
-- **Pseudoreplication contrast:** The same H1 and H2 modules tested **per cell** (Wilcoxon, 2,762 vs. 870 cells) return `p = 0.0`, illustrating how ignoring donor-level independence inflates significance.
-- **Timing confounder in H3:** Moderate donors (sampled days 2–9) showed higher IFN-α than severe donors (days 8–16). Adjusting for `days_since_onset` attenuates the H3 coefficient from `−0.832` to `−0.263` (`p_1s = 0.933 → 0.650`). Full covariate models (`age + sex + days_since_onset`) hit high collinearity (`cond = 543.4, df_resid = 2`) and are reported only as sensitivity checks.
+*(Exploratory discovery `GSE149689` and secondary `GSE150728` are **excluded** from the pooled confirmatory estimate above.)*
+
+### 2. Why Categorical Severity Was Null — Sensitivity & Disease-vs-Healthy Contrasts
+
+Both primary cohorts had only `n = 3` Moderate donors (and `cov02` in `GSE155673` had 81 CD14 monocytes vs. preregistered `>= 100`, reported transparently alongside strict `>= 100` sensitivity). Two prespecified secondary/sensitivity checks cleanly resolve the pattern:
+
+| Cohort & Contrast | H1: MHC-II `g` (`p_1s` / `p_Holm`) | H2: Alarmins `g` (`p_1s` / `p_Holm`) | H3: Hallmark IFN-α `g` (`p_1s` / `p_Holm`) |
+| --- | --- | --- | --- |
+| **`GSE161918` balanced quantitative severity** (`DSM_high` n=15 vs. `DSM_low` n=15) | **−1.39** (`0.00039` / **`0.0012`**) | **+0.87** (`0.0108` / **`0.0215`**) | −0.20 (`0.715` / `0.715`) |
+| **`GSE150728` secondary** (`Vent` n=4 vs. `NonVent` n=3) | −0.82 (`0.178`) | −0.19 (`0.605`) | +0.37 (`0.302`) |
+| **`GSE150728` disease vs. healthy** (`COVID` n=7 vs. `HC` n=6) | **−2.74** (`3.8e-4`) | **+4.05** (`4.0e-6`) | **+1.93** (`2.5e-3`) |
+| **`GSE161918` severe vs. healthy** (`Severe/Crit` n=30 vs. `HC` n=13) | `p = 1.4e-4` | `p = 4.0e-7` | `p = 6.5e-3` |
+
+### Key Takeaways
+
+- **Categorical severity meta-analysis did not replicate at Holm < 0.05**, largely limited by severe group imbalance (`n = 3` Moderate donors in each primary cohort).
+- **Balanced quantitative severity (`DSM_high` vs. `DSM_low`, 15 vs. 15) strongly replicates H1 and H2**, confirming the MHC-II-low, alarmin-high monocyte dysfunction axis within COVID-19.
+- **Type I interferon (H3) separates COVID-19 from healthy donors across cohorts (`p ≤ 0.0065`), not severe from milder COVID (`p ≥ 0.715` even at 15 vs. 15)**, resolving the original discovery-study null.
+- **Pseudoreplication warning:** Per-cell Wilcoxon tests in `GSE155673` (2,762 vs. 870 cells) produce `p = 0.0` for H1 and H2 while donor-level tests yield `p_1s ≈ 0.13`.
 
 ## Reproduce
 
@@ -207,9 +222,10 @@ python run_cohort.py --data data/GSE149689 --outdir results
 # 3. Rebuild the tables and figures used above
 python make_report.py
 
-# 4. Run the preregistered GSE155673 confirmatory replication
+# 4. Run the preregistered replication & random-effects meta-analysis
 #    (install pinned versions from requirements-replication-lock.txt)
 python run_replication_gse155673.py
+python run_replication_multi_cohort.py
 ```
 
 `make_report.py --figures` redraws the figures from the committed tables without

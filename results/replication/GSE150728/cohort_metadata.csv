@@ -1,0 +1,14 @@
+donor_id,disease,admission,ventilated,dps,sex,development_stage,n_cd14_mono
+H1,normal,N/A,Healthy,0.0,female,49-year-old stage,680
+H2,normal,N/A,Healthy,0.0,male,49-year-old stage,325
+H3,normal,N/A,Healthy,0.0,female,36-year-old stage,215
+H4,normal,N/A,Healthy,0.0,male,49-year-old stage,166
+H5,normal,N/A,Healthy,0.0,male,48-year-old stage,444
+H6,normal,N/A,Healthy,0.0,male,37-year-old stage,224
+C7,COVID-19,Floor,NonVent,12.0,male,third decade stage,2095
+C2,COVID-19,ICU,NonVent,16.0,male,fifth decade stage,217
+C5,COVID-19,ICU,NonVent,15.0,male,sixth decade stage,462
+C1,COVID-19,ICU,Vent,11.0,male,seventh decade stage,3419
+C3,COVID-19,ICU,Vent,9.0,male,fourth decade stage,1102
+C4,COVID-19,ICU,Vent,9.0,male,fourth decade stage,713
+C6,COVID-19,ICU,Vent,2.0,male,80 year-old and over stage,277

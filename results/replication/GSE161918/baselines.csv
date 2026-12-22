@@ -1,0 +1,7 @@
+baseline,hypothesis,n_test,n_ref,stat,p_one_sided
+per_cell_wilcoxon_primary,H1_MHC_II,31346,1297,19934176.0,0.11823546141386032
+donor_welch_test_vs_healthy,H1_MHC_II,30,13,-3.9848344746885718,0.00014268962741655807
+per_cell_wilcoxon_primary,H2_ALARMINS,31346,1297,17682048.0,1.0
+donor_welch_test_vs_healthy,H2_ALARMINS,30,13,5.849974627036794,4.048314997746043e-07
+per_cell_wilcoxon_primary,H3_IFN_ALPHA,31346,1297,16833312.0,1.0
+donor_welch_test_vs_healthy,H3_IFN_ALPHA,30,13,2.6153308141221863,0.00652010234866843
