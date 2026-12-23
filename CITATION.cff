@@ -2,6 +2,7 @@
 message: "If you use this repository or replication results, please cite the software and its preregistration DOI."
 title: "Severe COVID-19 PBMC CD14 Monocyte Signatures: Exploratory Discovery and Preregistered Multi-Cohort Replication"
 type: software
+version: "1.0.1"
 authors:
   - family-names: Tripathi
     given-names: Rishabh
@@ -9,7 +10,7 @@ authors:
     affiliation: Independent Researcher
 repository-code: "https://github.com/Rishabh239/covid19-pbmc-severity-scrnaseq"
 license: MIT
-date-released: "2026-12-22"
+date-released: "2026-12-23"
 references:
   - type: report
     title: "Preregistration: Independent Donor-Level Replication of Severe COVID-19 CD14 Monocyte Signatures"

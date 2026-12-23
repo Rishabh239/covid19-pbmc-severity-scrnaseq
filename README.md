@@ -190,25 +190,29 @@ Three independent cohorts were evaluated separately (zero cross-cohort integrati
 | **H2: Alarmins** (`Severe > Mod`) | +0.76 (0.125) | −0.27 (0.628) | **+0.12** [−0.85, 1.10] | 6% | 0.402 | **0.805** | **No** |
 | **H3: Hallmark IFN-α** (`Severe > Mod`) | −1.15 (0.942) | −0.16 (0.605) | **−0.51** [−1.46, 0.45] | 0% | 0.850 | **0.850** | **No** |
 
-*(Exploratory discovery `GSE149689` and secondary `GSE150728` are **excluded** from the pooled confirmatory estimate above.)*
+*(Exploratory discovery `GSE149689` and secondary `GSE150728` are **excluded** from the pooled confirmatory estimate above. At `k = 2` cohorts, `df = 1`, `I²` and `tau²` are descriptive summaries only.)*
 
-### 2. Why Categorical Severity Was Null — Sensitivity & Disease-vs-Healthy Contrasts
+### 2. Secondary Quantitative Severity, Sensitivity, Negative Controls, and Disease-vs-Healthy Contrasts
 
-Both primary cohorts had only `n = 3` Moderate donors (and `cov02` in `GSE155673` had 81 CD14 monocytes vs. preregistered `>= 100`, reported transparently alongside strict `>= 100` sensitivity). Two prespecified secondary/sensitivity checks cleanly resolve the pattern:
+Both primary cohorts had only `n = 3` Moderate donors (and `cov02` in `GSE155673` had 81 CD14 monocytes vs. preregistered `>= 100`, reported transparently alongside strict `>= 100` sensitivity). Complete secondary, exclusion-bias sensitivity, non-monocyte negative-control, and disease-vs-healthy contrasts (`results/replication/sensitivity_and_negctrl_summary.csv`):
 
-| Cohort & Contrast | H1: MHC-II `g` (`p_1s` / `p_Holm`) | H2: Alarmins `g` (`p_1s` / `p_Holm`) | H3: Hallmark IFN-α `g` (`p_1s` / `p_Holm`) |
+| Cohort / Lineage & Contrast | H1: MHC-II `g` (`p_1s` / `p_Holm`) | H2: Alarmins `g` (`p_1s` / `p_Holm`) | H3: Hallmark IFN-α `g` (`p_1s` / `p_Holm`) |
 | --- | --- | --- | --- |
-| **`GSE161918` balanced quantitative severity** (`DSM_high` n=15 vs. `DSM_low` n=15) | **−1.39** (`0.00039` / **`0.0012`**) | **+0.87** (`0.0108` / **`0.0215`**) | −0.20 (`0.715` / `0.715`) |
-| **`GSE150728` secondary** (`Vent` n=4 vs. `NonVent` n=3) | −0.82 (`0.178`) | −0.19 (`0.605`) | +0.37 (`0.302`) |
-| **`GSE150728` disease vs. healthy** (`COVID` n=7 vs. `HC` n=6) | **−2.74** (`3.8e-4`) | **+4.05** (`4.0e-6`) | **+1.93** (`2.5e-3`) |
-| **`GSE161918` severe vs. healthy** (`Severe/Crit` n=30 vs. `HC` n=13) | `p = 1.4e-4` | `p = 4.0e-7` | `p = 6.5e-3` |
+| **`GSE161918` CD14** (`DSM_high` 15 vs. `DSM_low` 15, secondary single-cohort) | **−1.39** (`0.00039` / **`0.0012`**) | **+0.87** (`0.0108` / **`0.0215`**) | −0.20 (`0.715` / `0.715`) |
+| **`GSE161918` CD14** (`DSM_high`+3 Crit 18 vs. `DSM_low` 15, exclusion sensitivity) | **−1.03** (`0.0018` / **`0.0055`**) | +0.58 (`0.0451` / `0.090`) | −0.15 (`0.670` / `0.670`) |
+| **`GSE161918` `NK_CD16hi`** (`DSM_high` 15 vs. `DSM_low` 14, negative control) | −0.30 (`0.212` / `0.636`) | −0.23 (`0.734` / `1.000`) | −0.23 (`0.735` / `1.000`) |
+| **`GSE150728` CD14** (`Vent` 4 vs. `NonVent` 3, secondary hospitalized) | −0.82 (`0.178` / `0.535`) | −0.19 (`0.605` / `0.605`) | +0.37 (`0.302` / `0.604`) |
+| **`GSE150728` CD14** (`COVID-19` 7 vs. `Healthy` 6) | **−2.74** (`0.00038` / **`0.00075`**) | **+4.05** (`3.68e-6` / **`1.11e-5`**) | **+1.93** (`0.00252` / **`0.00252`**) |
+| **`GSE150728` B cells** (`COVID-19` 5 vs. `Healthy` 6, negative control) | −0.21 (`0.355` / `0.355`) | +1.86 (`0.00421` / `0.0126`) | +1.73 (`0.0197` / `0.0394`) |
+| **`GSE161918` CD14** (`Severe/Critical` 30 vs. `Healthy` 13) | **−0.93** (`0.00014` / **`0.00029`**) | **+1.36** (`4.05e-7` / **`1.21e-6`**) | **+0.58** (`0.00652` / **`0.00652`**) |
+| **`GSE155673` CD14** (`Severe` 4 vs. `Healthy` 5) | −1.27 (`0.0707` / `0.146`) | +1.52 (`0.0485` / `0.146`) | +0.23 (`0.373` / `0.373`) |
 
 ### Key Takeaways
 
 - **Categorical severity meta-analysis did not replicate at Holm < 0.05**, largely limited by severe group imbalance (`n = 3` Moderate donors in each primary cohort).
-- **Balanced quantitative severity (`DSM_high` vs. `DSM_low`, 15 vs. 15) strongly replicates H1 and H2**, confirming the MHC-II-low, alarmin-high monocyte dysfunction axis within COVID-19.
-- **Type I interferon (H3) separates COVID-19 from healthy donors across cohorts (`p ≤ 0.0065`), not severe from milder COVID (`p ≥ 0.715` even at 15 vs. 15)**, resolving the original discovery-study null.
-- **Pseudoreplication warning:** Per-cell Wilcoxon tests in `GSE155673` (2,762 vs. 870 cells) produce `p = 0.0` for H1 and H2 while donor-level tests yield `p_1s ≈ 0.13`.
+- **Secondary, single-cohort quantitative severity (`DSM_high` vs. `DSM_low`, 15 vs. 15) shows H1 and H2**, confirming the MHC-II-low, alarmin-high monocyte dysfunction axis within `GSE161918`. Assigning the 3 Critical donors lacking DSM to `DSM_high` (18 vs. 15) preserves H1 (`p_Holm = 0.0055`) while attenuating H2 (`p_Holm = 0.090`), and matched `NK_CD16hi` negative-control cells are null (`p_Holm ≥ 0.636`).
+- **Disease-vs-healthy contrasts help distinguish disease-level IFN-α from severity signatures:** H3 separates COVID-19 from healthy donors in `GSE150728` (7 vs. 6, `p_Holm = 0.00252`) and `GSE161918` (30 vs. 13, `p_Holm = 0.00652`) — while remaining null across severe-vs-milder contrasts (`p ≥ 0.715` even at 15 vs. 15) and null in `GSE155673` Severe vs. Healthy (4 vs. 5, `p_Holm = 0.373`). `GSE150728` B cells (5 vs. 6) confirm monocyte-specific H1 loss (`p_Holm = 0.355`) alongside elevated H2 (`p_Holm = 0.0126`) and H3 (`p_Holm = 0.0394`).
+- **Pseudoreplication warning:** Per-cell Wilcoxon tests in `GSE155673` (2,762 vs. 870 cells) produce `p < 10⁻³⁰⁰` (float64 underflow) for H1 and H2 while donor-level tests yield `p_1s ≈ 0.13`, whereas `GSE161918` per-cell Wilcoxon stays null (`p_1s ≥ 0.118`).
 
 ## Reproduce
 
@@ -226,6 +230,7 @@ python make_report.py
 #    (install pinned versions from requirements-replication-lock.txt)
 python run_replication_gse155673.py
 python run_replication_multi_cohort.py
+python run_sensitivity_controls.py
 ```
 
 `make_report.py --figures` redraws the figures from the committed tables without
